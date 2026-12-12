@@ -13,7 +13,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       host: 'localhost',
       port: 5432,
       username: 'postgres', 
-      password: 'admin', // <--- CHANGE THIS to your pgAdmin password!
+      password: 'atif@123', 
       database: 'nexus_store',
       autoLoadEntities: true,
       synchronize: true,

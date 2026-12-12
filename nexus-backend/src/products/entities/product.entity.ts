@@ -1,6 +1,6 @@
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity('products') // This creates a table named 'products'
+@Entity('products')
 export class Product {
   @PrimaryGeneratedColumn('uuid')
   id: string;
@@ -20,7 +20,8 @@ export class Product {
   @Column({ nullable: true })
   desc: string;
 
-  @Column({ default: 5 })
+  // Changed to decimal to allow 4.5
+  @Column('decimal', { precision: 3, scale: 1, default: 5 }) 
   rating: number;
 
   @Column({ default: 0 })
