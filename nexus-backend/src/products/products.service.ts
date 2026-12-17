@@ -11,11 +11,9 @@ export class ProductsService implements OnModuleInit {
     private productsRepository: Repository<Product>,
   ) {}
 
-  // This runs automatically when the server starts
   async onModuleInit() {
     const count = await this.productsRepository.count();
     if (count === 0) {
-      // Seed the initial products if the database is empty
       const initialProducts = [
         { name: 'Acoustic Pro ANC', price: 299.99, category: 'audio', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1000&q=80', desc: 'Studio-grade active noise cancelling headphones.', rating: 5, reviews: 12 },
         { name: 'Pulse Air', price: 149.99, category: 'audio', image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=1000&q=80', desc: 'True wireless earbuds.', rating: 4.5, reviews: 7 },
@@ -42,5 +40,12 @@ export class ProductsService implements OnModuleInit {
   async create(createProductDto: CreateProductDto): Promise<Product> {
     const newProduct = this.productsRepository.create(createProductDto);
     return this.productsRepository.save(newProduct);
+  }
+
+  async remove(id: string): Promise<void> {
+    const result = await this.productsRepository.delete(id);
+    if (result.affected === 0) {
+      throw new NotFoundException(`Product with ID ${id} not found`);
+    }
   }
 }

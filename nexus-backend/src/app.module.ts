@@ -5,6 +5,7 @@ import { ProductsModule } from './products/products.module';
 import { CartModule } from './cart/cart.module';
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -12,14 +13,15 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       type: 'postgres',
       host: 'localhost',
       port: 5432,
-      username: 'postgres', 
-      password: 'atif@123', 
+      username: 'postgres',
+      password: 'atif@123', // <--- your real pgAdmin password
       database: 'nexus_store',
       autoLoadEntities: true,
       synchronize: true,
     }),
-    ProductsModule, 
-    CartModule
+    ProductsModule,
+    CartModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
