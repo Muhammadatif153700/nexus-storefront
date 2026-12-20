@@ -15,21 +15,21 @@ function App() {
   }, []);
 
   const fetchProducts = () => {
-    fetch('http://localhost:3000/products')
+    fetch('/api/products')
       .then(res => res.json())
       .then(data => setProducts(data.data))
       .catch(err => console.error(err));
   };
 
   const fetchCart = () => {
-    fetch('http://localhost:3000/cart')
+    fetch('/api/cart')
       .then(res => res.json())
       .then(data => setCart(data.data))
       .catch(err => console.error(err));
   };
 
   const addToCart = async (product) => {
-    await fetch('http://localhost:3000/cart', {
+    await fetch('/api/cart', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ productId: product.id, name: product.name, price: product.price, image: product.image })
@@ -42,10 +42,10 @@ function App() {
     try {
       const payload = {
         ...newProduct,
-        price: parseFloat(newProduct.price) // strict number for NestJS validation
+        price: parseFloat(newProduct.price)
       };
 
-      const response = await fetch('http://localhost:3000/products', {
+      const response = await fetch('/api/products', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -66,7 +66,7 @@ function App() {
 
   const handleDeleteProduct = async (id) => {
     if (!window.confirm("Delete this product?")) return;
-    await fetch(`http://localhost:3000/products/${id}`, { method: 'DELETE' });
+    await fetch(`/api/products/${id}`, { method: 'DELETE' });
     fetchProducts();
   };
 
@@ -74,7 +74,7 @@ function App() {
     if (cart.length === 0) return alert("Your cart is empty!");
     const total = cart.reduce((sum, item) => sum + (Number(item.price) * item.qty), 0);
     alert(`Order Placed Successfully!\nTotal Paid: $${total.toFixed(2)}`);
-    await fetch('http://localhost:3000/cart', { method: 'DELETE' });
+    await fetch('/api/cart', { method: 'DELETE' });
     fetchCart();
     setShowCart(false);
   };
@@ -170,7 +170,6 @@ function App() {
         </div>
       </section>
 
-      {/* Reviews Section Restored */}
       <section id="reviews" className="py-5 bg-white">
         <div className="container py-4">
           <div className="text-center mb-5">

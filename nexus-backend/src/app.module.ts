@@ -11,11 +11,11 @@ import { AuthModule } from './auth/auth.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: 'atif@123', // <--- your real pgAdmin password
-      database: 'nexus_store',
+      host: process.env.DB_HOST || 'localhost',
+    port: parseInt(process.env.DB_PORT || '5432', 10),
+      username: process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || 'atif@123',
+      database: process.env.DB_NAME || 'nexus_store',
       autoLoadEntities: true,
       synchronize: true,
     }),

@@ -1,0 +1,65 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install backend deps
+        run: |
+          cd nexus-backend
+          npm ci
+
+      - name: Build backend
+        run: |
+          cd nexus-backend
+          npm run build
+
+      - name: Install frontend deps
+        run: |
+          cd nexus-frontend
+          npm ci
+
+      - name: Build frontend
+        run: |
+          cd nexus-frontend
+          npm run build
+
+  docker-build-push:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push backend
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nexus-backend
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/nexus-backend:latest
+
+      - name: Build and push frontend
+        uses: docker/build-push-action@v5
+        with:
+          context: ./nexus-frontend
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/nexus-frontend:latest
